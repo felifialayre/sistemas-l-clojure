@@ -1,25 +1,13 @@
-# === Leiningen ===
-/target/
-/lib/
-/classes/
-/checkouts/
-/pom.xml
+/target
+/classes
+/checkouts
+profiles.clj
+pom.xml
+pom.xml.asc
 *.jar
-
-# === IntelliJ IDEA ===
-.idea/
-*.iml
-*.iws
-out/
-
-# === macOS ===
-.DS_Store
-
-# === Vim/Emacs/otros editores ===
-*.swp
-*~
-\#*\#
-.\#*
-
-# === Archivos de log u otros temporales ===
-*.log
+*.class
+/.lein-*
+/.nrepl-port
+/.prepl-port
+.hgignore
+.hg/
