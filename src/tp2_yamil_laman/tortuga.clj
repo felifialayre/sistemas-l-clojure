@@ -11,40 +11,45 @@
     [(+ x dx) (+ y dy)]))
 
 (defn generar-lineas [fractal angulo]
-  (loop [estado {:pos [0 0], :stack [], :direccion 0}
+  (loop [estado {:pos [0 0], :direccion 270}
          i 0
-         lineas []]
+         lineas []
+         stack []]
     (if (>= i (count fractal))
       lineas
       (let [actual (nth fractal i)]
         (cond
           (= actual \|) ;; girar 180
-          (recur (update estado :direccion #(mod (+ % 180) 360)) (inc i) lineas)
+          (recur (update estado :direccion #(mod (+ % 180) 360)) (inc i) lineas stack)
 
           (= actual \+) ;; girar derecha
-          (recur (update estado :direccion #(mod (+ % angulo) 360)) (inc i) lineas)
+          (recur (update estado :direccion #(mod (+ % angulo) 360)) (inc i) lineas stack)
 
           (= actual \-) ;; girar izquierda
-          (recur (update estado :direccion #(mod (- % angulo) 360)) (inc i) lineas)
+          (recur (update estado :direccion #(mod (- % angulo) 360)) (inc i) lineas stack)
 
           (= actual \[) ;; apilar estado
-          (recur (update estado :stack conj (select-keys estado [:pos :direccion])) (inc i) lineas)
+          (recur estado (inc i) lineas (conj stack estado))
 
           (= actual \]) ;; desapilar estado
-          (let [[pos dir] (peek (:stack estado))
-                nuevo-stack (pop (:stack estado))]
-            (recur (assoc estado :pos pos :direccion dir :stack nuevo-stack)
-                   (inc i) lineas))
-
+             (if (empty? stack)
+               (recur estado (inc i) lineas stack)
+               (let [nuevo-estado (peek stack)
+                     nuevo-stack (pop stack)]
+                    (recur nuevo-estado
+                           (inc i)
+                           lineas
+                           nuevo-stack)))
           (or (= actual \F) (= actual \G)) ;; avanzar y dibujar
           (let [inicio (:pos estado)
                 fin (avanzar inicio (:direccion estado))]
             (recur (assoc estado :pos fin)
                    (inc i)
-                   (conj lineas [inicio fin])))
+                   (conj lineas [inicio fin])
+                   stack))
           (or (= actual \f) (= actual \g)) ;; avanzar sin dibujar
           (let [fin (avanzar (:pos estado) (:direccion estado))]
-            (recur (assoc estado :pos fin) (inc i) lineas))
+            (recur (assoc estado :pos fin) (inc i) lineas stack))
 
           :else
-          (recur estado (inc i) lineas))))))
+          (recur estado (inc i) lineas stack))))))
