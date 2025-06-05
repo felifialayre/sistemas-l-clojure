@@ -1,0 +1,34 @@
+# === Leiningen / Clojure ===
+/target
+/classes
+/checkouts
+profiles.clj
+pom.xml
+pom.xml.asc
+*.jar
+*.class
+/.lein-*
+/.nrepl-port
+/.prepl-port
+*.sl
+*.svg
+
+# === IntelliJ IDEA / Cursive ===
+.idea/
+*.iml
+*.iws
+out/
+
+# === Archivos temporales del sistema operativo ===
+.DS_Store       # macOS
+ehthumbs.db     # Windows
+Thumbs.db       # Windows
+
+# === Archivos de control de versiones que no estás usando ===
+.hgignore
+.hg/
+
+# === Archivos temporales comunes de editores ===
+*.swp
+*~
+
