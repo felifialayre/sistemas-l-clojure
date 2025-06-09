@@ -1,22 +1,21 @@
-# tp2-yamil-laman
+# Trabajo Práctico Fialayre-Pérez D'angelo
 
-A Clojure library designed to ... well, that part is up to you.
+Trabajo práctico 2 de la materia Paradigmas de Programación curso TB025 (Essaya-Maraggi)
 
-## Usage
+Trabajo realizado en Clojure, acerca de la generación de imágenes fractales a partir del uso de gráficos tortuga, sistemas L y archivos SVG.
 
-FIXME
+## Requisitos
 
-## License
+Antes de ejecutar el programa, es necesario tener instaladas las siguientes herramientas:
 
-Copyright © 2025 FIXME
+- [Leiningen](https://leiningen.org/) – herramienta de automatización de proyectos para Clojure.
+- [Clojure](https://clojure.org/) – lenguaje de programación funcional.
 
-This program and the accompanying materials are made available under the
-terms of the Eclipse Public License 2.0 which is available at
-http://www.eclipse.org/legal/epl-2.0.
+## ¿Cómo correr el proyecto?
 
-This Source Code may also be made available under the following Secondary
-Licenses when the conditions for such availability set forth in the Eclipse
-Public License, v. 2.0 are satisfied: GNU General Public License as published by
-the Free Software Foundation, either version 2 of the License, or (at your
-option) any later version, with the GNU Classpath Exception which is available
-at https://www.gnu.org/software/classpath/license.html.
+Para ejecutar el proyecto, se deben correr la siguiente línea por terminal:
+
+`lein run ejemplo.sl n ejemplo.svg`
+- ejemplo.sl: Archivo `sl` donde se indica la forma en la que se tiene que dibujar la imágen fractal
+- n: Número entero positivo que indica la profundidad de la imágen
+- ejemplo.svg: Archivo que representa la imágen fractal
